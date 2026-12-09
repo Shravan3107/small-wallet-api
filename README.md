@@ -2,7 +2,15 @@
 
 Run `npm start` from this directory with Node.js 18 or newer. The API listens on `http://127.0.0.1:3000` and accepts an optional `PORT` environment variable. No dependencies need installing.
 
-Run `npm test` to verify a successful transfer, a refusal that leaves both balances intact, and concurrent requests that collectively try to spend twice the available balance.
+## Tests
+
+Run `npm test`. The local run passed all three tests.
+
+- A successful transfer debits the sender and credits the recipient.
+- An overdraft refusal leaves both balances unchanged.
+- Concurrent transfers conserve funds and cannot overdraw the sender.
+
+## API
 
 | Method | Path | JSON request body | Success response |
 | --- | --- | --- | --- |
